@@ -16,6 +16,7 @@ Pick a quick preset, or mix your own Circle / Trail / Dot combo and make it your
 
 ## How to use
 
+0. Get [latest release](https://github.com/dphdmn/cursortrail/releases).
 1. Run the exe.
 2. It just works. 
 (I hope it does)
