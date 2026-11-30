@@ -1,0 +1,15 @@
+.vs
+build/
+cmake-build-debug/
+Debug/
+Release/
+CursorTrail.UI/bin/
+CursorTrail.UI/obj/
+dist/
+*.o
+*.exe
+*.lib
+*.dll
+*.so
+*.a
+*.pdb

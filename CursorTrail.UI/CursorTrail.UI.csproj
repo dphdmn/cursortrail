@@ -1,0 +1,332 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B6A1C4E-9F2D-4A38-B0C6-6D5E1F2A9C43}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CursorTrail.UI</RootNamespace>
+    <AssemblyName>CursorTrail</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>1668</NoWarn>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- CMake passes the out-of-tree engine output directory here. -->
+    <CursorTrailRuntimeDir Condition="'$(CURSORTRAIL_RUNTIME_DIR)' != ''">$(CURSORTRAIL_RUNTIME_DIR)</CursorTrailRuntimeDir>
+    <CursorTrailRuntimeDir Condition="'$(CursorTrailRuntimeDir)' == ''">..\build\Release\</CursorTrailRuntimeDir>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AppRuntime.cs" />
+    <Compile Include="ConfigValues.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PartCatalog.cs" />
+    <Compile Include="PresetCatalog.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(CursorTrailRuntimeDir)/CursorTrail.Engine.exe">
+      <Link>CursorTrail.Engine.exe</Link>
+      <LogicalName>CursorTrail.Engine.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="$(CursorTrailRuntimeDir)/CursorTrail.Guard.exe">
+      <Link>CursorTrail.Guard.exe</Link>
+      <LogicalName>CursorTrail.Guard.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\config.ini">
+      <Link>config.ini</Link>
+      <LogicalName>config.ini</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\cyan\cursor.png">
+      <Link>assets\cyan\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.cyan.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\cyan\cursormiddle.png">
+      <Link>assets\cyan\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.cyan.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\cyan\cursortrail.png">
+      <Link>assets\cyan\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.cyan.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rose\cursor.png">
+      <Link>assets\rose\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rose.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rose\cursormiddle.png">
+      <Link>assets\rose\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rose.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rose\cursortrail.png">
+      <Link>assets\rose\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rose.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\mono\cursor.png">
+      <Link>assets\mono\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.mono.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\mono\cursormiddle.png">
+      <Link>assets\mono\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.mono.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\mono\cursortrail.png">
+      <Link>assets\mono\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.mono.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\gold\cursor.png">
+      <Link>assets\gold\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.gold.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\gold\cursormiddle.png">
+      <Link>assets\gold\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.gold.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\gold\cursortrail.png">
+      <Link>assets\gold\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.gold.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\spook\cursor.png">
+      <Link>assets\spook\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.spook.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\spook\cursormiddle.png">
+      <Link>assets\spook\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.spook.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\spook\cursortrail.png">
+      <Link>assets\spook\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.spook.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\archiea7\cursor.png">
+      <Link>assets\archiea7\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.archiea7.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\archiea7\cursormiddle.png">
+      <Link>assets\archiea7\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.archiea7.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\archiea7\cursortrail.png">
+      <Link>assets\archiea7\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.archiea7.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\not-me-lo\cursor.png">
+      <Link>assets\not-me-lo\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.not-me-lo.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\not-me-lo\cursormiddle.png">
+      <Link>assets\not-me-lo\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.not-me-lo.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\not-me-lo\cursortrail.png">
+      <Link>assets\not-me-lo\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.not-me-lo.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\nekokatzen\cursor.png">
+      <Link>assets\nekokatzen\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.nekokatzen.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\nekokatzen\cursormiddle.png">
+      <Link>assets\nekokatzen\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.nekokatzen.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\nekokatzen\cursortrail.png">
+      <Link>assets\nekokatzen\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.nekokatzen.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kelinimo\cursor.png">
+      <Link>assets\kelinimo\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kelinimo.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kelinimo\cursormiddle.png">
+      <Link>assets\kelinimo\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kelinimo.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kelinimo\cursortrail.png">
+      <Link>assets\kelinimo\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kelinimo.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\frozenpheonix\cursor.png">
+      <Link>assets\frozenpheonix\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.frozenpheonix.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\frozenpheonix\cursormiddle.png">
+      <Link>assets\frozenpheonix\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.frozenpheonix.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\frozenpheonix\cursortrail.png">
+      <Link>assets\frozenpheonix\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.frozenpheonix.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\shikima\cursor.png">
+      <Link>assets\shikima\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.shikima.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\shikima\cursormiddle.png">
+      <Link>assets\shikima\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.shikima.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\shikima\cursortrail.png">
+      <Link>assets\shikima\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.shikima.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kurume\cursor.png">
+      <Link>assets\kurume\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kurume.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kurume\cursormiddle.png">
+      <Link>assets\kurume\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kurume.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\kurume\cursortrail.png">
+      <Link>assets\kurume\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.kurume.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\hookiezi\cursor.png">
+      <Link>assets\hookiezi\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.hookiezi.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\hookiezi\cursormiddle.png">
+      <Link>assets\hookiezi\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.hookiezi.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\hookiezi\cursortrail.png">
+      <Link>assets\hookiezi\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.hookiezi.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\notchewy\cursor.png">
+      <Link>assets\notchewy\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.notchewy.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\notchewy\cursormiddle.png">
+      <Link>assets\notchewy\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.notchewy.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\notchewy\cursortrail.png">
+      <Link>assets\notchewy\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.notchewy.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\asenne\cursor.png">
+      <Link>assets\asenne\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.asenne.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\asenne\cursormiddle.png">
+      <Link>assets\asenne\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.asenne.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\asenne\cursortrail.png">
+      <Link>assets\asenne\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.asenne.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\willy\cursor.png">
+      <Link>assets\willy\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.willy.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\willy\cursormiddle.png">
+      <Link>assets\willy\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.willy.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\willy\cursortrail.png">
+      <Link>assets\willy\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.willy.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\atturbo555\cursor.png">
+      <Link>assets\atturbo555\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.atturbo555.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\atturbo555\cursormiddle.png">
+      <Link>assets\atturbo555\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.atturbo555.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\atturbo555\cursortrail.png">
+      <Link>assets\atturbo555\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.atturbo555.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\recia\cursor.png">
+      <Link>assets\recia\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.recia.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\recia\cursormiddle.png">
+      <Link>assets\recia\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.recia.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\recia\cursortrail.png">
+      <Link>assets\recia\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.recia.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\anon-ring\cursor.png">
+      <Link>assets\anon-ring\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.anon-ring.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\anon-ring\cursormiddle.png">
+      <Link>assets\anon-ring\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.anon-ring.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\anon-ring\cursortrail.png">
+      <Link>assets\anon-ring\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.anon-ring.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rabidpan\cursor.png">
+      <Link>assets\rabidpan\cursor.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rabidpan.cursor.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rabidpan\cursormiddle.png">
+      <Link>assets\rabidpan\cursormiddle.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rabidpan.cursormiddle.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\rabidpan\cursortrail.png">
+      <Link>assets\rabidpan\cursortrail.png</Link>
+      <LogicalName>CursorTrail.UI.assets.rabidpan.cursortrail.png</LogicalName>
+    </EmbeddedResource>
+
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
